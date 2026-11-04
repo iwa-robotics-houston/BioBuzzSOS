@@ -1,0 +1,55 @@
+package org.firstinspires.ftc.teamcode.Opmodes;
+
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.Mechanisms.Intake;
+import org.firstinspires.ftc.teamcode.Mechanisms.Launcher;
+import org.firstinspires.ftc.teamcode.Mechanisms.MecanumDrive;
+
+@TeleOp(name = "MainTeleOp", group = "LinearOpMode")
+public class Main extends LinearOpMode {
+
+    @Override
+    public void runOpMode() {
+        MecanumDrive drive = new MecanumDrive();
+        drive.init(hardwareMap);
+
+        Intake intake = new Intake();
+        intake.init(hardwareMap);
+
+        //Launcher launcher = new Launcher();
+        //launcher.init(hardwareMap);
+
+        Controls controls = new Controls(gamepad1, gamepad2);
+
+        telemetry.addData("Status", "Initialized");
+        telemetry.update();
+
+        waitForStart();
+
+        while (opModeIsActive()) {
+            drive.drive(
+                    controls.getForward(),
+                    controls.getStrafe(),
+                    controls.getRotate()
+            );
+
+            if (controls.getIntake()) {
+                intake.intake();
+            } else if (controls.getRelease()) {
+                intake.release();
+            } else {
+                intake.stop();
+            }
+
+
+            /*
+            boolean launcherReady = launcher.update(controls.getLaunch());
+
+            telemetry.addData("Status", "Running");
+            telemetry.addData("Launcher", "%.0f ticks/s, ready=%b", launcher.getVelocity(), launcherReady);
+            telemetry.update(); */
+        }
+    }
+}
