@@ -9,10 +9,7 @@ public class MecanumDrive {
     set at 45 degrees, which lets combinations of wheel spin produce forward,
     strafe (sideways), and rotational motion. */
 
-    DcMotor frontLeftMotor;
-    DcMotor backLeftMotor;
-    DcMotor frontRightMotor;
-    DcMotor backRightMotor;
+    private DcMotor frontLeftMotor, backLeftMotor, frontRightMotor, backRightMotor;
 
     public void init(HardwareMap hwMap){
         /* Pull each motor out of the hardware map using the NAMES CONFIGURED
@@ -29,7 +26,7 @@ public class MecanumDrive {
         // sides & have to be reversed
 
         frontLeftMotor.setDirection(DcMotorSimple.Direction.REVERSE);
-        backRightMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        // 5backRightMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
         /* RUN_USING_ENCODER uses the motor's built-in encoder to run closed-loop
         velocity control, which makes power output more consistent regardless of battery
