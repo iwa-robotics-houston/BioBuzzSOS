@@ -26,7 +26,7 @@ public class Launcher {
     public static final double SPIT_VELOCITY = -600;
 
     // PIDF tuned for a flywheel. Tune these .
-    public static final double P = 40;
+    public static final double P = 2;
     public static final double I = 0;
     public static final double D = 0;
     public static final double F = 12.5;
