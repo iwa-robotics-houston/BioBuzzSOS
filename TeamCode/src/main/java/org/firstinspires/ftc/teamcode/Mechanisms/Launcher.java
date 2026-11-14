@@ -18,18 +18,18 @@ public class Launcher {
     private static final String MOTOR_NAME = "launcher";
 
     // Velocities are in encoder ticks per second (28 ticks/rev, so RPM = ticks / 28 * 60).
-    public static final double TARGET_VELOCITY = 1250; // change velocity based on Desmos calcs
-    public static final double MIN_VELOCITY = 1225; // ~2% band under target — tune on-robot
+    public static final double TARGET_VELOCITY = 1300; // change velocity based on Desmos calcs
+    public static final double MIN_VELOCITY = 1275; // ~2% band under target — tune on-robot
 
     // Velocity for ejecting a jammed/misfed ball — doesn't need to be full launch speed,
     // just enough to clear it. Tune on-robot.
     public static final double SPIT_VELOCITY = -600;
 
     // PIDF tuned for a flywheel. Tune these .
-    public static final double P = 2;
+    public static final double P = 1.3;
     public static final double I = 0;
     public static final double D = 0;
-    public static final double F = 12.5;
+    public static final double F = 9.8;
 
     private DcMotorEx flywheel;
 
