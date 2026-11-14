@@ -21,6 +21,8 @@ public class Launcher {
     public static final double TARGET_VELOCITY = 1300; // change velocity based on Desmos calcs
     public static final double MIN_VELOCITY = 1275; // ~2% band under target — tune on-robot
 
+
+
     // Velocity for ejecting a jammed/misfed ball — doesn't need to be full launch speed,
     // just enough to clear it. Tune on-robot.
     public static final double SPIT_VELOCITY = -600;
