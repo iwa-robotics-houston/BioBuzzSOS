@@ -8,62 +8,55 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 // Launcher mechanism: one motor driving the flywheel (closed-loop velocity control via
-// DcMotorEx).
+// DcMotorEx). Target velocity is live-adjustable via Y (faster) / X (slower).
 
 public class Launcher {
 
-    // Hardware name: must match the name in the robot configuration on the Driver Station.
     private static final String MOTOR_NAME = "launcher";
 
-    // Velocities are in encoder ticks per second (28 ticks/rev, so RPM = ticks / 28 * 60).
-    public static final double TARGET_VELOCITY = 1250; // change velocity based on Desmos calcs
-    public static final double MIN_VELOCITY = 1225; // ~2% band under target — tune on-robot
+    // Starting target — nudged up/down at runtime by VELOCITY_STEP per button press.
+    // NOTE: plug in whatever P/I/D/F/target you're currently actually using — these
+    // are placeholders from our last conversation, not a confirmed final tune.
+    public static final double DEFAULT_TARGET_VELOCITY = 1380;
+    public static final double VELOCITY_STEP = 28; // one motor revolution per press
 
-    // Velocity used to actively slow the flywheel down faster than it would coast on its
-    // own, by briefly spinning it the opposite direction. Tune: strong enough to slow it
-    // quickly, not so strong it's basically trying to spin up backwards.
+    // How far below the current target still counts as "ready to fire."
+    public static final double READY_TOLERANCE = 20;
+
+    public static final double MAX_VELOCITY = 1500; // hard safety ceiling — confirm this is still right
     public static final double REVERSE_VELOCITY = -400;
 
-    // PIDF tuned for a flywheel. Tune these.
-    public static final double P = 40;
+    public static final double P = 1.3;
     public static final double I = 0;
     public static final double D = 0;
-    public static final double F = 12.5;
+    public static final double F = 9.8;
 
     private DcMotorEx flywheel;
+    private double targetVelocity = DEFAULT_TARGET_VELOCITY;
 
     /** Call once from the OpMode's init(). */
     public void init(HardwareMap hwMap) {
         flywheel = hwMap.get(DcMotorEx.class, MOTOR_NAME);
 
-        // RUN_USING_ENCODER enables closed-loop velocity control.
-        // If velocity jumps way past the target, check the encoder cable and motor polarity.
         flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         PIDFCoefficients pidf = new PIDFCoefficients(P, I, D, F);
         flywheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidf);
 
-        // Let the flywheel coast down instead of braking hard.
         flywheel.setZeroPowerBehavior(FLOAT);
     }
 
-    /**
-     * Call every loop. Spins the flywheel up while {@code shoot} is true.
-     *
-     * @return true if the flywheel is up to speed and ready to fire
-     */
     public boolean update(boolean shoot) {
         if (shoot) {
             spinUp();
         } else {
             stop();
         }
-
         return shoot && isReady();
     }
 
     public void spinUp() {
-        flywheel.setVelocity(TARGET_VELOCITY);
+        setVelocity(targetVelocity);
     }
 
     /** Briefly spins the flywheel backward to slow it down faster than coasting would. */
@@ -75,9 +68,27 @@ public class Launcher {
         flywheel.setVelocity(0);
     }
 
-    /** True when the flywheel is fast enough to make a successful shot. */
+    public void setVelocity(double velocity) {
+        flywheel.setVelocity(Math.min(velocity, MAX_VELOCITY));
+    }
+
+    /** Bumps the target velocity up by one step, capped at MAX_VELOCITY. */
+    public void increaseTargetVelocity() {
+        targetVelocity = Math.min(targetVelocity + VELOCITY_STEP, MAX_VELOCITY);
+    }
+
+    /** Bumps the target velocity down by one step, floored at 0. */
+    public void decreaseTargetVelocity() {
+        targetVelocity = Math.max(targetVelocity - VELOCITY_STEP, 0);
+    }
+
+    public double getTargetVelocity() {
+        return targetVelocity;
+    }
+
+    /** True when the flywheel is within tolerance of the CURRENT target. */
     public boolean isReady() {
-        return getVelocity() > MIN_VELOCITY;
+        return getVelocity() > targetVelocity - READY_TOLERANCE;
     }
 
     public double getVelocity() {
@@ -86,5 +97,13 @@ public class Launcher {
 
     public double getRpm() {
         return getVelocity() / 28.0 * 60.0;
+    }
+
+    public DcMotor.RunMode getMode() {
+        return flywheel.getMode();
+    }
+
+    public PIDFCoefficients getActivePidf() {
+        return flywheel.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER);
     }
 }

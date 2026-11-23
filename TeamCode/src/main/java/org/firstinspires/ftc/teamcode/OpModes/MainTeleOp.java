@@ -47,7 +47,15 @@ public class MainTeleOp extends LinearOpMode {
                 intake.stop();
             }
 
-            if (controls.getLaunch()) {
+            if (controls.getIncreaseVelocity()) {
+                launcher.increaseTargetVelocity();
+            } else if (controls.getDecreaseVelocity()) {
+                launcher.decreaseTargetVelocity();
+            }
+
+            boolean launchOn = controls.getLaunch();
+
+            if (launchOn) {
                 launcher.spinUp();
             } else if (controls.getSlowDown()) {
                 launcher.reverse();
@@ -64,6 +72,7 @@ public class MainTeleOp extends LinearOpMode {
             }
 
             telemetry.addData("Status", "Running");
+            telemetry.addData("Target Velocity", launcher.getTargetVelocity());
             telemetry.addData("Launcher", "%.0f ticks/s, ready=%b", launcher.getVelocity(), launcher.isReady());
             telemetry.update();
         }

@@ -30,7 +30,7 @@ public class AutoOneFoot extends LinearOpMode {
 
         // opModeIsActive() stays true until the match timer ends or Stop is pressed
         if (opModeIsActive()) {
-            double drivePower = 0.8;        // 80% power — modest speed for a short, controlled move
+            double drivePower = 0.3;        // 80% power — modest speed for a short, controlled move
             double driveTimeSeconds = 0.5;  // starting guess for time
 
             // Reset the stopwatch right before we start driving, so the timing is accurate.
