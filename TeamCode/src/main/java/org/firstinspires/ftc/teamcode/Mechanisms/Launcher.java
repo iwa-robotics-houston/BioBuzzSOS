@@ -24,7 +24,6 @@ public class Launcher {
     public static final double READY_TOLERANCE = 20;
 
     public static final double MAX_VELOCITY = 1500; // hard safety ceiling — confirm this is still right
-    public static final double REVERSE_VELOCITY = -400;
 
     public static final double P = 1.3;
     public static final double I = 0;
@@ -59,10 +58,6 @@ public class Launcher {
         setVelocity(targetVelocity);
     }
 
-    /** Briefly spins the flywheel backward to slow it down faster than coasting would. */
-    public void reverse() {
-        flywheel.setVelocity(REVERSE_VELOCITY);
-    }
 
     public void stop() {
         flywheel.setVelocity(0);
