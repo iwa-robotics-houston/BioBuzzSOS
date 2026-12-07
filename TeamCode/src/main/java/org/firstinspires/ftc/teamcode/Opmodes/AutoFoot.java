@@ -42,7 +42,7 @@ public class AutoFoot {
                 // OpMode gets stopped — drive() has to be called repeatedly like this
                 // because setPower() only holds until the next command, it doesn't "remember."
                 while (opModeIsActive() && runtime.seconds() < driveTimeSeconds) {
-                    drive.drive(drivePower, 0, 0); // forward only — no strafe, no rotation
+                    drive.drive(0.55, 0, 0); // forward only — no strafe, no rotation
                 }
 
                 // Stop all motors once the timer's up, so the robot doesn't keep going forward.
@@ -51,6 +51,7 @@ public class AutoFoot {
 
             telemetry.addData("Status", "Done");
             telemetry.update();
+            return 0;
         }
     }
 }

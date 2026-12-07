@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Passthrough {
 
-    private DcMotor passthroughMotor;
+    public DcMotor passthroughMotor;
 
     public void init(HardwareMap hwMap){
         passthroughMotor = hwMap.get(DcMotor.class, "passthrough");

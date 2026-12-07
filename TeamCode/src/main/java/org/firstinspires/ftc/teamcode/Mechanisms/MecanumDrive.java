@@ -9,7 +9,7 @@ public class MecanumDrive {
     set at 45 degrees, which lets combinations of wheel spin produce forward,
     strafe (sideways), and rotational motion. */
 
-    private DcMotor frontLeftMotor, backLeftMotor, frontRightMotor, backRightMotor;
+    public DcMotor frontLeftMotor, backLeftMotor, frontRightMotor, backRightMotor;
 
     public void init(HardwareMap hwMap){
         /* Pull each motor out of the hardware map using the NAMES CONFIGURED

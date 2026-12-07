@@ -65,5 +65,6 @@ public class MainTeleOp extends LinearOpMode {
             telemetry.addData("Launcher", "%.0f ticks/s, ready=%b", launcher.getVelocity(), launcher.isReady());
             telemetry.update();
         }
+        return 0;
     }
 }
