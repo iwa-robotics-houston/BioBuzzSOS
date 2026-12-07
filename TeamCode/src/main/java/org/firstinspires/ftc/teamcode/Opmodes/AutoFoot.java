@@ -51,7 +51,7 @@ public class AutoFoot {
 
             telemetry.addData("Status", "Done");
             telemetry.update();
-            return 0;
+
         }
     }
 }
