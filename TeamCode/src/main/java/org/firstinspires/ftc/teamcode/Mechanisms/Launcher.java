@@ -5,6 +5,7 @@ import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.FLOAT;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
@@ -16,21 +17,21 @@ public class Launcher {
     private static final String MOTOR_NAME = "launcher";
     private static final String MOTOR_NAME_2 = "launcher2";
 
-    public static final double DEFAULT_TARGET_VELOCITY = 1380;
+    public static final double DEFAULT_TARGET_VELOCITY = 1000; // prev 1400
     public static final double VELOCITY_STEP = 28; // one motor revolution per press
 
     // How far below the current target still counts as "ready to fire."
     public static final double READY_TOLERANCE = 20;
 
-    public static final double MAX_VELOCITY = 1500; // hard safety ceiling
+    public static final double MAX_VELOCITY = 1010; // hard safety ceiling
 
     // How much the COMMANDED velocity is allowed to change per update() call, so it doesnt have to go up all at once and crash
     public static final double RAMP_STEP_PER_UPDATE = 60;
 
-    public static final double P = 1.3;
+    public static final double P = 130; //prev 1.3
     public static final double I = 0;
     public static final double D = 0;
-    public static final double F = 9.8;
+    public static final double F = 13.5;
 
     private DcMotorEx flywheel;
     private DcMotorEx flywheel2;
@@ -48,6 +49,9 @@ public class Launcher {
         PIDFCoefficients pidf = new PIDFCoefficients(P, I, D, F);
         flywheel.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidf);
         flywheel2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidf);
+
+        flywheel.setDirection(DcMotorSimple.Direction.REVERSE);
+        flywheel2.setDirection(DcMotorSimple.Direction.REVERSE); // test
 
         flywheel.setZeroPowerBehavior(FLOAT);
         flywheel2.setZeroPowerBehavior(FLOAT);

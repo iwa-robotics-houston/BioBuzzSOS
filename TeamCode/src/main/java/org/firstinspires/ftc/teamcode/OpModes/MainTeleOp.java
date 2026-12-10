@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.OpModes;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 import org.firstinspires.ftc.teamcode.Mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.Mechanisms.Launcher;
@@ -68,9 +69,12 @@ public class MainTeleOp extends LinearOpMode {
             } else {
                 passthrough.stop();
             }
+            telemetry.addData("Status", "Running");
+            telemetry.addData("Target Velocity", launcher.getTargetVelocity());
+            telemetry.addData("Launcher", "%.0f ticks/s, ready=%b", launcher.getVelocity(), launcher.isReady());
+            telemetry.update();
 
-            telemetry.addData("Launcher2", "%.0f ticks/s", launcher.getVelocity2());
-            telemetry.addData("Current (A)", "%.1f / %.1f", launcher.getCurrentDraw(), launcher.getCurrentDraw2());
+            ;
         }
     }
 }

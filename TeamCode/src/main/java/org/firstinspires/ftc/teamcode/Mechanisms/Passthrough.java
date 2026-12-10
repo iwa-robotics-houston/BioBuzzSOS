@@ -13,7 +13,7 @@ public class Passthrough {
 
     // Spins the passthrough wheel inward, pulling whatever it's touching further in
     public void in(){
-        passthroughMotor.setPower(1.0);
+        passthroughMotor.setPower(.7); // 70% power
     }
 
     //  Reverses the passthrough to spit it back out
