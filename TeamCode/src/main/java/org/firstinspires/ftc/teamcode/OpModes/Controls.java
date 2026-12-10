@@ -33,8 +33,6 @@ public class Controls {
         return launchToggled;
     }
 
-    public boolean getSlowDown() { return gamepad2.right_bumper; }
-
     // Launcher velocity adjustment — nudges the target up/down one step per press,
     // not held. yWasPressed()/xWasPressed() are edge-detected automatically by the SDK.
     public boolean getIncreaseVelocity() { return gamepad2.yWasPressed(); }
